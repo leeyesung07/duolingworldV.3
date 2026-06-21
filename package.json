@@ -1,0 +1,57 @@
+{
+  "name": "duolingo-world-electron",
+  "version": "1.2.1",
+  "description": "중학교 영어 발음 학습용 사이버펑크 게이미피케이션 Electron 앱 - Vosk CSP 호환성 수정 버전",
+  "main": "main.js",
+  "author": "2026131266 이예성",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "prepare:vosk": "node scripts/copy-vosk-browser.js",
+    "start": "npm run prepare:vosk && electron .",
+    "dev": "npm run prepare:vosk && electron . --dev",
+    "check": "node --check main.js && node --check preload.js && node --check src/renderer/app.js && node --check scripts/copy-vosk-browser.js",
+    "dist:win": "npm run prepare:vosk && electron-builder --win portable --x64",
+    "dist:dir": "npm run prepare:vosk && electron-builder --dir",
+    "verify": "npm run check"
+  },
+  "dependencies": {
+    "vosk-browser": "0.0.8"
+  },
+  "devDependencies": {
+    "electron": "42.4.1",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "com.yesung.duolingoworld",
+    "productName": "Duolingo World",
+    "asar": true,
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "src/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "build/icon.png",
+      "category": "Education"
+    }
+  }
+}
